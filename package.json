@@ -1,0 +1,25 @@
+{
+  "name": "agentproof-t3n",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Rust tests run from the sibling contract projects; see README.md\"",
+    "quickstart": "tsx quickstart.ts quickstart",
+    "deploy": "tsx quickstart.ts deploy",
+    "bonus": "tsx quickstart.ts bonus",
+    "lookup": "tsx lookup-contract.ts",
+    "verify-bonus": "tsx verify-bonus.ts",
+    "verify-reference": "tsx verify-reference.ts",
+    "verify-balance": "tsx verify-balance-bug.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@terminal3/t3n-sdk": "^4.30.0",
+    "dotenv": "^17.4.2",
+    "tsx": "^4.23.11"
+  }
+}
