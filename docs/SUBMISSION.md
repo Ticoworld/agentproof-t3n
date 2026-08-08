@@ -126,9 +126,7 @@ The full reproductions, diagnostics, workarounds, and suggested improvements are
 
 ## 11. Public GitHub Repository
 
-`PUBLIC_GITHUB_URL`
-
-Replace this placeholder only after the repository is intentionally made public and the URL has been verified.
+https://github.com/Ticoworld/agentproof-t3n
 
 ## 12. Evidence Index
 
@@ -146,7 +144,7 @@ Replace this placeholder only after the repository is intentionally made public 
 - Insert each screenshot at the indicated section.
 - Use Heading 1 for the title and Heading 2 for numbered sections.
 - Keep commands and output in monospace where practical.
-- Put the verified public GitHub link near the top once available.
+- Keep the verified public GitHub link near the top.
 - Set sharing to **Anyone with the link / Viewer**.
 - Verify the Google Doc link in a private/incognito window before submission.
 - Do not upload `.env`, API keys, authorization headers, or unredacted browser data.

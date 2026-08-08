@@ -7,7 +7,7 @@ Completed Terminal 3 ADK onboarding and the Rust/WASI TEE workflow on T3N testne
 ## Links
 
 - Google Doc: `GOOGLE_DOC_URL`
-- GitHub: `PUBLIC_GITHUB_URL`
+- GitHub: https://github.com/Ticoworld/agentproof-t3n
 
 ## Highlights
 
