@@ -1,10 +1,9 @@
 {
   "name": "agentproof-t3n",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Terminal 3 T3N testnet integration with Rust/WASI contract evidence, SDK bug reports, and a confidential approval-policy demo.",
+  "private": true,
   "scripts": {
-    "test": "echo \"Rust tests run from the sibling contract projects; see README.md\"",
     "quickstart": "tsx quickstart.ts quickstart",
     "deploy": "tsx quickstart.ts deploy",
     "bonus": "tsx quickstart.ts bonus",
@@ -13,8 +12,6 @@
     "verify-reference": "tsx verify-reference.ts",
     "verify-balance": "tsx verify-balance-bug.ts"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {

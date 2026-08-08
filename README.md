@@ -147,9 +147,10 @@ npm run verify-balance
 Build the official sibling contract in the existing WSL environment:
 
 ```bash
-cd /mnt/c/Users/timot/Desktop/2026/CONTRACTS/z-tenant-flight
-cargo test --lib --target x86_64-unknown-linux-gnu --offline
-cargo build --target wasm32-wasip2 --release --offline
+git clone https://github.com/Terminal-3/z-tenant-flight.git ../z-tenant-flight
+cd ../z-tenant-flight
+cargo test --lib --target x86_64-unknown-linux-gnu
+cargo build --target wasm32-wasip2 --release
 ```
 
 ## Security
