@@ -18,63 +18,63 @@ A Terminal 3 T3N testnet implementation covering authenticated agent onboarding,
 | Bonus positive case | PASS | [05-agentproof-approval-558.png](screenshots/05-agentproof-approval-558.png) |
 | Bonus negative case | PASS | [05-agentproof-approval-558.png](screenshots/05-agentproof-approval-558.png) |
 
-The public submission narrative is in [docs/SUBMISSION.md](docs/SUBMISSION.md). Engineering details are in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), reproduced issues are in [docs/BUGS.md](docs/BUGS.md), and developer feedback is in [docs/FEEDBACK.md](docs/FEEDBACK.md).
+Engineering details are in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), reproduced issues are in [docs/BUGS.md](docs/BUGS.md), and developer feedback is in [docs/FEEDBACK.md](docs/FEEDBACK.md).
 
 ## Evidence
 
-### 1. Identity and test credits
+### Identity and test credits
 
 ![Terminal 3 claim](screenshots/01-claim-success.png)
 
 The Terminal 3 claim page displayed the provisioned `did:t3n` identity and 20,000 test credits. The API key is masked in the image.
 
-### 2. Authenticated Quickstart
+### Authenticated Quickstart
 
 ![Authenticated Quickstart](screenshots/02-quickstart-authenticated.png)
 
-The official SDK Quickstart authenticated successfully and printed the session-derived DID.
+The SDK Quickstart authenticated successfully and printed the session-derived DID.
 
-### 3. Rust tests and WASM build
+### Rust tests and WASM build
 
 ![Rust tests and WASM build](screenshots/03-rust-tests-wasm-build.png)
 
 The official Rust contract passed 7 native tests and produced the 197,904-byte `z_tenant_flight.wasm` component.
 
-### 4. Reference contract registration
+### Reference contract registration
 
 ![Reference contract 557](screenshots/04-reference-contract-557.png)
 
-This image preserves the genuine existing registration evidence for `agentproof-flight`, contract ID 557. The attempted read-only lookup was unavailable; the image does not misrepresent it as a live read-back query.
+This image shows the existing registration evidence for `agentproof-flight`, contract ID 557. The attempted read-only lookup was unavailable, so this is not presented as a live read-back query.
 
-### 5. Reference contract execution
+### Reference contract execution
 
 ![Reference invocation](screenshots/06-reference-invocation.png)
 
 The registered contract was reached. `search-offers` reported the missing `duffel_api_key` prerequisite, while `book-offer` rejected missing `passenger_id`. This is partial execution evidence, not a successful flight search or booking.
 
-### 6. Bonus approval-policy use case
+### Bonus approval-policy use case
 
 ![Bonus approval-policy contract 558](screenshots/05-agentproof-approval-558.png)
 
 Contract 558 returned both `approved: true` and `approved: false` decisions. The private threshold was not printed.
 
-### 7. SDK balance parsing issue
+### SDK balance parsing issue
 
 ![Balance parsing bug](screenshots/07-balance-parsing-bug.png)
 
-SDK 4.30.0's `t3n.getBalance()` path reproduced the sanitized `Invalid character` error. This does not contradict the separate claim-page allocation evidence.
+SDK 4.30.0's `t3n.getBalance()` path reproduced the sanitized `Invalid character` error. This is separate from the claim-page allocation evidence.
 
 ## Architecture
 
 ```text
 Terminal 3 signup
-    ↓
+    |
 did:t3n identity
-    ↓
+    |
 @terminal3/t3n-sdk
-    ↓
+    |
 T3N testnet
-    ↓
+    |
 Rust/WASI TEE contracts
 ```
 
@@ -101,7 +101,7 @@ T3N_API_KEY=<your own Terminal 3 testnet key>
 
 Never publish `.env` or paste the key into screenshots. The runner selects `testnet`, authenticates, and prints only the session-derived DID. SDK 4.30.0 required a testnet-only trust-anchor workaround because the public Quickstart and live trust-manifest configuration did not align; see [docs/BUGS.md](docs/BUGS.md).
 
-Useful evidence-only commands, which do not register contracts:
+Evidence-only commands that do not register contracts:
 
 ```powershell
 npm run lookup
@@ -110,13 +110,13 @@ npm run verify-bonus
 npm run verify-balance
 ```
 
-`npm run deploy` is the registration flow and should not be rerun merely to reproduce screenshots.
+`npm run deploy` is the registration flow and should not be rerun merely to reproduce evidence.
 
 ## Reference Contract
 
 The official sibling repository is [Terminal-3/z-tenant-flight](https://github.com/Terminal-3/z-tenant-flight), version 0.4.1. It was built as a Rust `wasm32-wasip2` component; 7 native tests passed and the artifact is 197,904 bytes.
 
-The reference contract registered successfully as `agentproof-flight`, ID 557. Real calls reached the contract. The external flight happy path is **PARTIAL** because no Duffel credential or corresponding outbound egress authorization was provided or obtained. Successful flight search and booking are not claimed.
+The reference contract registered successfully as `agentproof-flight`, ID 557. Real calls reached the contract. The external flight path is **PARTIAL** because no Duffel credential or corresponding outbound egress authorization was provided or obtained. Successful flight search and booking are not claimed.
 
 ## Bonus Use Case
 
@@ -132,7 +132,7 @@ This is a testnet demonstration using T3N's documented protected/private-map beh
 
 ## Bugs and Developer Feedback
 
-See [docs/BUGS.md](docs/BUGS.md) for independently reproduced issues with environments, reproduction steps, errors, workarounds, classifications, and impacts. See [docs/FEEDBACK.md](docs/FEEDBACK.md) for actionable Terminal 3 developer feedback.
+See [docs/BUGS.md](docs/BUGS.md) for independently reproduced issues with environments, reproduction steps, errors, workarounds, classifications, impacts, and suggested improvements. See [docs/FEEDBACK.md](docs/FEEDBACK.md) for actionable Terminal 3 developer feedback.
 
 ## Reproduction
 
@@ -159,7 +159,7 @@ cargo build --target wasm32-wasip2 --release --offline
 - No production network was used.
 - No real-money action was performed.
 - No private approval threshold was printed by the demonstrated use case.
-- The screenshots were visually audited for keys, headers, tokens, and private values.
+- No API keys or private policy values are included in the repository or screenshots.
 
 ## Limitations
 
